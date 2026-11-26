@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarefas — Eng. Jéssica Moraes</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4E1D3A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tarefas">
+<link rel="icon" type="image/png" sizes="32x32" href="icones/favicon-32.png">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:#FAF6F1;color:#2A1F25;display:flex;align-items:center;justify-content:center;padding:20px}
+.cx{width:min(380px,100%);background:#fff;border:1px solid #E8DCCB;border-radius:16px;padding:28px 24px;box-shadow:0 10px 30px rgba(78,29,58,.08);border-top:4px solid #4E1D3A}
+h1{font-size:22px;margin:0;color:#4E1D3A}
+.sub{font-size:14px;color:#584650;margin:6px 0 20px}
+label{display:block;font-size:13px;font-weight:600;color:#584650;margin:12px 0 5px}
+input{width:100%;font:inherit;font-size:15px;border:1px solid #E8DCCB;border-radius:10px;padding:10px 12px;color:#2A1F25}
+input:focus{outline:2px solid #B08D4F;outline-offset:1px}
+button{width:100%;margin-top:18px;font:inherit;font-size:15px;font-weight:600;background:#4E1D3A;color:#fff;border:0;border-radius:10px;padding:11px;cursor:pointer}
+button:disabled{opacity:.6}
+.msg{font-size:13px;margin-top:12px;color:#A63D3D;min-height:18px}
+.carregando{font-size:14px;color:#584650;text-align:center}
+.filete{height:3px;background:#B08D4F;border-radius:3px;width:42px;margin:10px 0 0}
+</style>
+</head>
+<body>
+<div class="cx" id="cx">
+  <div class="carregando" id="carregando">Abrindo…</div>
+  <form id="form" hidden>
+    <h1>Tarefas</h1><div class="filete"></div>
+    <div class="sub">Eng. Jéssica Moraes · entre com a sua conta</div>
+    <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+    <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
+    <button id="entrar" type="submit">Entrar</button>
+    <div class="msg" id="msg"></div>
+  </form>
+</div>
+<script>
+/* Carregador do site trancado.
+   O site de verdade está em app.enc, criptografado (AES-256-GCM, com a chave
+   embrulhada em RSA-OAEP). A chave que abre fica só na conta da Jéssica na
+   nuvem (users/<uid>/chaveApp), que só pode ser lida depois do login. */
+(function(){
+  'use strict';
+  var VERSAO='202611262335',LS='bm-chave-app-v1';
+  var CFG={apiKey:"AIzaSyBH9IsCymVKaQXmp_LYY3t-71pHdRaUTuY",authDomain:"jessica-planner-financas.firebaseapp.com",databaseURL:"https://jessica-planner-financas-default-rtdb.firebaseio.com",projectId:"jessica-planner-financas",storageBucket:"jessica-planner-financas.firebasestorage.app",messagingSenderId:"761045714844",appId:"1:761045714844:web:e7ad1858d20337f35eea59"};
+  var $=function(id){return document.getElementById(id);};
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+  function msg(t){$('msg').textContent=t||'';}
+  function mostrarLogin(t){$('carregando').hidden=true;$('form').hidden=false;msg(t);setTimeout(function(){$('email').focus();},50);}
+
+  async function abrir(jwk){
+    var priv=await crypto.subtle.importKey('jwk',jwk,{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+    var r=await fetch('app.enc?v='+VERSAO,{cache:'no-cache'});if(!r.ok)throw new Error('pacote '+r.status);
+    var pkg=await r.json();
+    var bruta=await crypto.subtle.decrypt({name:'RSA-OAEP'},priv,b64(pkg.k));
+    var aes=await crypto.subtle.importKey('raw',bruta,{name:'AES-GCM'},false,['decrypt']);
+    var comp=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(pkg.iv)},aes,b64(pkg.d));
+    var html=await new Response(new Blob([comp]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    try{if(window.__desligar)window.__desligar();}catch(e){}
+    try{delete window.firebase;}catch(e){window.firebase=undefined;}
+    document.open();document.write(html);document.close();
+  }
+  function carregarScript(src){return new Promise(function(ok,erro){var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=erro;document.head.appendChild(s);});}
+  async function viaNuvem(){
+    var V='https://www.gstatic.com/firebasejs/10.7.0/';
+    try{await carregarScript(V+'firebase-app-compat.js');await carregarScript(V+'firebase-auth-compat.js');await carregarScript(V+'firebase-database-compat.js');}
+    catch(e){mostrarLogin('Sem conexão. Conecte-se à internet para entrar pela primeira vez neste aparelho.');return;}
+    if(!firebase.apps.length)firebase.initializeApp(CFG);
+    var desl=firebase.auth().onAuthStateChanged(async function(u){
+      if(!u){mostrarLogin('');return;}
+      $('carregando').hidden=false;$('form').hidden=true;$('carregando').textContent='Abrindo…';
+      try{
+        var s=await firebase.database().ref('users/'+u.uid+'/chaveApp').once('value');var jwk=s.val();
+        if(!jwk){mostrarLogin('Esta conta não tem a chave do site.');return;}
+        try{localStorage.setItem(LS,JSON.stringify(jwk));}catch(e){}
+        await abrir(jwk);
+      }catch(e){console.error(e);mostrarLogin('Não foi possível abrir o site ('+(e.message||e)+').');}
+    });
+    window.__desligar=desl;
+    $('form').onsubmit=function(ev){ev.preventDefault();msg('');$('entrar').disabled=true;
+      firebase.auth().signInWithEmailAndPassword($('email').value.trim(),$('senha').value).catch(function(e){
+        $('entrar').disabled=false;
+        msg(/password|credential|user-not-found|invalid/i.test(e.code||'')?'E-mail ou senha incorretos.':'Não foi possível entrar: '+(e.message||e.code));
+      });};
+  }
+  (async function(){
+    var jwk=null;try{jwk=JSON.parse(localStorage.getItem(LS)||'null');}catch(e){}
+    if(jwk){try{await abrir(jwk);return;}catch(e){console.warn('chave guardada não abriu; pedindo login',e);try{localStorage.removeItem(LS);}catch(x){}}}
+    viaNuvem();
+  })();
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
