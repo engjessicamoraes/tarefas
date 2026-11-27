@@ -6,7 +6,7 @@
 <title>Tarefas — Eng. Jéssica Moraes</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#4E1D3A">
+<meta name="theme-color" content="#602344">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,26 +17,26 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:#FAF6F1;color:#2A1F25;display:flex;align-items:center;justify-content:center;padding:20px}
-.cx{width:min(380px,100%);background:#fff;border:1px solid #E8DCCB;border-radius:16px;padding:28px 24px;box-shadow:0 10px 30px rgba(78,29,58,.08);border-top:4px solid #4E1D3A}
-h1{font-size:22px;margin:0;color:#4E1D3A}
+body{font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:#FAF7F2;color:#2A1F25;display:flex;align-items:center;justify-content:center;padding:20px}
+.cx{width:min(380px,100%);background:#fff;border:1px solid #E8E0D6;border-radius:12px;padding:28px 24px;box-shadow:0 10px 30px rgba(78,29,58,.08);border-top:2px solid #84724C}
+h1{font-size:22px;margin:0;color:#602344}
 .sub{font-size:14px;color:#584650;margin:6px 0 20px}
 label{display:block;font-size:13px;font-weight:600;color:#584650;margin:12px 0 5px}
-input{width:100%;font:inherit;font-size:15px;border:1px solid #E8DCCB;border-radius:10px;padding:10px 12px;color:#2A1F25}
-input:focus{outline:2px solid #B08D4F;outline-offset:1px}
-button{width:100%;margin-top:18px;font:inherit;font-size:15px;font-weight:600;background:#4E1D3A;color:#fff;border:0;border-radius:10px;padding:11px;cursor:pointer}
+input{width:100%;font:inherit;font-size:15px;border:1px solid #E8E0D6;border-radius:10px;padding:10px 12px;color:#2A1F25}
+input:focus{outline:2px solid #602344;outline-offset:1px}
+button{width:100%;margin-top:18px;font:inherit;font-size:15px;font-weight:600;background:#602344;color:#fff;border:0;border-radius:10px;padding:11px;cursor:pointer}
 button:disabled{opacity:.6}
 .msg{font-size:13px;margin-top:12px;color:#A63D3D;min-height:18px}
 .carregando{font-size:14px;color:#584650;text-align:center}
-.filete{height:3px;background:#B08D4F;border-radius:3px;width:42px;margin:10px 0 0}
+.marca{display:flex;align-items:center;gap:14px;margin-bottom:4px}.lg{width:44px;height:44px;flex:none}.sub0{font-size:12.5px;color:#74646D;margin-top:2px}.lg-c{width:40px;height:40px;margin:0 auto 10px;display:block;animation:pul 1.4s ease-in-out infinite}@keyframes pul{50%{opacity:.45}}@media(prefers-reduced-motion:reduce){.lg-c{animation:none}}
 </style>
 </head>
 <body>
 <div class="cx" id="cx">
-  <div class="carregando" id="carregando">Abrindo…</div>
+  <div class="carregando" id="carregando"><svg class="lg lg-c" viewBox="114 25 434 441" aria-hidden="true"><rect x="200.5" y="119.5" width="335" height="334" fill="none" stroke="#84724C" stroke-width="2" vector-effect="non-scaling-stroke"/><g fill="none" stroke="#602344" stroke-width="2.2" vector-effect="non-scaling-stroke"><rect x="126.75" y="37.75" width="151.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="342.75" y="37.75" width="150.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="126.75" y="249.75" width="151.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="342.75" y="249.75" width="150.5" height="152.5" vector-effect="non-scaling-stroke"/></g></svg><div>Abrindo…</div></div>
   <form id="form" hidden>
-    <h1>Tarefas</h1><div class="filete"></div>
-    <div class="sub">Eng. Jéssica Moraes · entre com a sua conta</div>
+    <div class="marca"><svg class="lg" viewBox="114 25 434 441" aria-hidden="true"><rect x="200.5" y="119.5" width="335" height="334" fill="none" stroke="#84724C" stroke-width="2" vector-effect="non-scaling-stroke"/><g fill="none" stroke="#602344" stroke-width="2.2" vector-effect="non-scaling-stroke"><rect x="126.75" y="37.75" width="151.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="342.75" y="37.75" width="150.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="126.75" y="249.75" width="151.5" height="152.5" vector-effect="non-scaling-stroke"/><rect x="342.75" y="249.75" width="150.5" height="152.5" vector-effect="non-scaling-stroke"/></g></svg><div><h1>Tarefas</h1><div class="sub0">B&amp;M Soluções em Engenharia</div></div></div>
+    <div class="sub">Entre com a sua conta para abrir.</div>
     <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
     <label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" required>
     <button id="entrar" type="submit">Entrar</button>
@@ -50,7 +50,7 @@ button:disabled{opacity:.6}
    nuvem (users/<uid>/chaveApp), que só pode ser lida depois do login. */
 (function(){
   'use strict';
-  var VERSAO='202611262335',LS='bm-chave-app-v1';
+  var VERSAO='202611272119',LS='bm-chave-app-v1';
   var CFG={apiKey:"AIzaSyBH9IsCymVKaQXmp_LYY3t-71pHdRaUTuY",authDomain:"jessica-planner-financas.firebaseapp.com",databaseURL:"https://jessica-planner-financas-default-rtdb.firebaseio.com",projectId:"jessica-planner-financas",storageBucket:"jessica-planner-financas.firebasestorage.app",messagingSenderId:"761045714844",appId:"1:761045714844:web:e7ad1858d20337f35eea59"};
   var $=function(id){return document.getElementById(id);};
   function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
